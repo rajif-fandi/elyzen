@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat WhatsApp Elyzen Craft</title>
+  <!-- Google Analytics GA4, ganti G-XXXXXXX dengan ID-mu -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXX', {
+      'page_title': document.title,
+      'page_path': location.pathname + location.search
+    });
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(120deg, #e0cba8 0%, #f9fafc 100%);
+      font-family: 'Poppins', Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+      padding: 36px 28px;
+      max-width: 370px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+    .logo {
+      width: 90px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #ad8a4b;
+      margin: 0 0 12px 0;
+    }
+    .desc {
+      color: #333;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+    .wa-btn {
+      background: #25d366;
+      color: #fff;
+      font-size: 1.12rem;
+      font-weight: 500;
+      padding: 18px 0;
+      border: none;
+      border-radius: 36px;
+      width: 100%;
+      text-decoration: none;
+      box-shadow: 0 3px 12px rgba(37,211,102,0.12);
+      transition: background 0.3s;
+      display: block;
+      margin: 16px auto 0 auto;
+    }
+    .wa-btn:hover {
+      background: #21c15a;
+    }
+    .info-campaign {
+      margin: 20px 0 0 0;
+      font-size: 0.93rem;
+      color: #80784d;
+      background: #faf6e2;
+      border-radius: 8px;
+      padding: 10px;
+      font-style: italic;
+    }
+    @media (max-width:480px) {
+      .container {padding: 24px 8px;}
+      h1 {font-size:1.44rem;}
+      .desc{font-size:1rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Logo bisa diganti sesuka hati, pakai URL logo sendiri -->
+    <img src="foto/logo elyzen.png" alt="Logo Elyzen Craft" class="logo">
+    <h1>Chat WhatsApp Elyzen Craft</h1>
+    <div class="desc">
+      Halo, silakan klik tombol di bawah untuk konsultasi produk, pemesanan, & promo spesial via WhatsApp.<br>
+      <strong>Dapatkan pelayanan langsung dari admin!</strong>
+    </div>
+    <a class="wa-btn" id="waBtn" target="_blank">Chat WhatsApp Sekarang</a>
+    <div class="info-campaign" id="campaignInfo"></div>
+  </div>
+  <script>
+    // Ambil param UTM dari URL
+    const url = new URL(window.location.href);
+    const utm_source = url.searchParams.get('utm_source') || '-';
+    const utm_medium = url.searchParams.get('utm_medium') || '-';
+    const utm_campaign = url.searchParams.get('utm_campaign') || '-';
+    const utm_id = url.searchParams.get('utm_id') || '-';
+    // Buat pesan otomatis ke WhatsApp
+    let waText = `Halo Elyzen Craft, saya datang dari ${utm_source} (${utm_medium}) campaign: ${utm_campaign}, id: ${utm_id}`;
+    // Tombol WhatsApp
+    document.getElementById('waBtn').href =
+      `https://wa.me/6285769665561?text=${encodeURIComponent(waText)}`;
+    // Info campaign source tampil di landing
+    document.getElementById('campaignInfo').innerText =
+      `Source: ${utm_source} │ Medium: ${utm_medium} │ Campaign: ${utm_campaign} │ ID: ${utm_id} `;
+    // Tracking event klik tombol WA
+    document.getElementById('waBtn').addEventListener('click', function() {
+      if(typeof gtag === 'function'){
+        gtag('event', 'klik_whatsapp', {
+          'event_category': 'CTA',
+          'event_label': `${utm_source}|${utm_medium}|${utm_campaign}|${utm_id}`
+        });
+      }
+    });
+  </script>
+</body>
+</html>
